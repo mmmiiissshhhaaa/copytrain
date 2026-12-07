@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="CopyTrain icon: the front of a train on green">
+  <img src="docs/icon.png" width="128" alt="CopyTrain icon: the front of a train on purple">
 </p>
 
 # CopyTrain

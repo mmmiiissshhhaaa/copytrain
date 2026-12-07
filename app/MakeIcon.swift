@@ -26,7 +26,7 @@ import AppKit
         cg.translateBy(x: 0, y: CGFloat(pixels))
         cg.scaleBy(x: CGFloat(pixels) / 1024, y: -CGFloat(pixels) / 1024)
 
-        NSColor(srgbRed: 0x0f / 255, green: 0x6b / 255, blue: 0x5c / 255, alpha: 1).setFill()
+        NSColor(srgbRed: 0x6d / 255, green: 0x3f / 255, blue: 0xd4 / 255, alpha: 1).setFill()
         NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824),
                      xRadius: 186, yRadius: 186).fill()
 
