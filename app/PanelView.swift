@@ -1,5 +1,4 @@
 import SwiftUI
-import UniformTypeIdentifiers
 
 /// Where each row is, so the preview can grow out of the hovered one.
 private struct RowBounds: PreferenceKey {
@@ -53,7 +52,7 @@ struct PanelView: View {
             GeometryReader { window in
                 if let id = preview, let anchor = bounds[id],
                    let clip = history.clips.first(where: { $0.id == id }) {
-                    if let image = picture(clip) {
+                    if let image = RowCache.shared.preview(clip) {
                         imageCard(image, row: window[anchor], window: window.size)
                     } else if let text = longText(clip) {
                         textCard(text, row: window[anchor], window: window.size)
@@ -63,19 +62,13 @@ struct PanelView: View {
         }
         // Moving by keyboard, reopening or changing the list dismisses it.
         .onChange(of: selection.scrollRequest) { endPreview() }
-        .onChange(of: history.clips) { endPreview() }
+        .onChange(of: history.clips) {
+            RowCache.shared.keep(history.clips)
+            endPreview()
+        }
     }
 
     // MARK: Hover preview
-
-    /// The full image for a copied picture or image file; nil for anything else.
-    private func picture(_ clip: Clip) -> NSImage? {
-        if let file = clip.files.first {
-            let isImage = UTType(filenameExtension: file.pathExtension)?.conforms(to: .image) == true
-            return isImage ? NSImage(contentsOf: file) : nil
-        }
-        return clip.text == nil ? clip.imageData.flatMap { NSImage(data: $0) } : nil
-    }
 
     /// The whole text, but only when the row can't show all of it.
     private func longText(_ clip: Clip) -> String? {
@@ -193,7 +186,7 @@ struct PanelView: View {
         Button { endPreview(); pick(clip) } label: {
             HStack(spacing: 10) {
                 thumbnail(clip)
-                Text(clip.title).lineLimit(1)
+                Text(RowCache.shared.row(clip).title).lineLimit(1)
                 Spacer(minLength: 0)
                 Text(index < 9 ? "\(index + 1)" : "")
                     .foregroundStyle(.secondary)
@@ -218,15 +211,16 @@ struct PanelView: View {
     }
 
     @ViewBuilder private func thumbnail(_ clip: Clip) -> some View {
-        if let file = clip.files.first {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: file.path))
-                .resizable().frame(width: 32, height: 32)
-        } else if clip.text == nil, let data = clip.imageData ?? clip.data(.pdf),
-                  let image = NSImage(data: data) {
-            Image(nsImage: image)
-                .resizable().scaledToFill()
-                .frame(width: 56, height: 34)
-                .clipShape(RoundedRectangle(cornerRadius: 6))
+        if let image = RowCache.shared.row(clip).thumbnail {
+            if clip.files.isEmpty {
+                Image(nsImage: image)
+                    .resizable().scaledToFill()
+                    .frame(width: 56, height: 34)
+                    .clipShape(RoundedRectangle(cornerRadius: 6))
+            } else {
+                Image(nsImage: image)
+                    .resizable().frame(width: 32, height: 32)
+            }
         }
     }
 

@@ -55,6 +55,10 @@ final class CopyTrain: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         registerHotKey()
         LoginItem.applyAtLaunch()
+        // Make the saved thumbnails now, so the first open isn't the slow one.
+        DispatchQueue.main.async { [history] in
+            history.clips.forEach { _ = RowCache.shared.row($0) }
+        }
     }
 
     // MARK: Opening and closing
