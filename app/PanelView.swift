@@ -165,15 +165,21 @@ struct PanelView: View {
     }
 
     private var list: some View {
-        ScrollViewReader { proxy in
+        // When the list scrolls, the scroll bar goes out by the glass's edge
+        // and the rows stop short of it, so it never covers their numbers.
+        let height = CGFloat(history.clips.count) * (rowHeight + 2) - 2
+        let scrolls = height > 498
+        return ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 2) {
                     ForEach(Array(history.clips.enumerated()), id: \.element.id) { index, clip in
                         row(index, clip)
                     }
                 }
+                .padding(.trailing, scrolls ? 14 : 0)
             }
-            .frame(height: min(CGFloat(history.clips.count) * (rowHeight + 2) - 2, 498))
+            .frame(height: min(height, 498))
+            .padding(.trailing, scrolls ? -6 : 0)
             .onChange(of: selection.scrollRequest) {
                 if history.clips.indices.contains(selection.index) {
                     proxy.scrollTo(history.clips[selection.index].id)
