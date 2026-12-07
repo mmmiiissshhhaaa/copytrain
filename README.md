@@ -28,7 +28,7 @@ login; you can turn that off in the ⋯ menu.
 | Key | Action |
 |---|---|
 | ↑ ↓ | Move |
-| Return, click or 1–9 | Copy the item |
+| Return or click | Copy the item |
 | Delete | Remove the item |
 | Esc | Close |
 

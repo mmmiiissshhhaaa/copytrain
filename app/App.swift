@@ -124,11 +124,7 @@ final class CopyTrain: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 selection.index = max(0, min(selection.index, history.clips.count - 1))
             }
         default:
-            guard event.modifierFlags.isDisjoint(with: [.command, .control, .option]),
-                  let number = event.charactersIgnoringModifiers.flatMap({ Int($0) }),
-                  number >= 1, number <= min(9, clips.count)
-            else { return false }
-            pick(clips[number - 1])
+            return false
         }
         return true
     }

@@ -194,7 +194,7 @@ struct PanelView: View {
                 thumbnail(clip)
                 Text(RowCache.shared.row(clip).title).lineLimit(1)
                 Spacer(minLength: 0)
-                Text(index < 9 ? "\(index + 1)" : "")
+                Text("\(index + 1)")
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
             }
