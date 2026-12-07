@@ -11,7 +11,7 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 xcrun --sdk macosx swiftc -O -parse-as-library \
   -target "$(uname -m)-apple-macos26.0" \
-  app/App.swift app/History.swift app/PanelView.swift app/Mark.swift \
+  app/App.swift app/History.swift app/PanelView.swift app/Mark.swift app/LoginItem.swift \
   -o "$app/Contents/MacOS/CopyTrain"
 xcrun --sdk macosx swiftc -parse-as-library app/Mark.swift app/MakeIcon.swift -o build/make-icon
 build/make-icon build/AppIcon.iconset

@@ -22,6 +22,9 @@ If CopyTrain is already installed, quit it and remove the old copy first.
 
 Press ⌘⇧C anywhere, or click the train in the menu bar.
 
+Hover over an image or a long piece of text to preview it. CopyTrain opens at
+login; you can turn that off in the ⋯ menu.
+
 | Key | Action |
 |---|---|
 | ↑ ↓ | Move |

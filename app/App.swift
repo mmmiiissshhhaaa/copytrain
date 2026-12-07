@@ -34,7 +34,7 @@ final class CopyTrain: NSObject, NSApplicationDelegate, NSWindowDelegate {
         statusItem.button?.target = self
         statusItem.button?.action = #selector(toggle)
 
-        panel = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: 360, height: 560),
+        panel = KeyPanel(contentRect: NSRect(x: 0, y: 0, width: PanelView.previewSpace + PanelView.width, height: 560),
                          styleMask: [.borderless, .nonactivatingPanel],
                          backing: .buffered, defer: false)
         panel.level = .popUpMenu
@@ -54,6 +54,7 @@ final class CopyTrain: NSObject, NSApplicationDelegate, NSWindowDelegate {
             MainActor.assumeIsolated { history.check() }
         }
         registerHotKey()
+        LoginItem.applyAtLaunch()
     }
 
     // MARK: Opening and closing
@@ -67,12 +68,14 @@ final class CopyTrain: NSObject, NSApplicationDelegate, NSWindowDelegate {
         selection.index = 0
         selection.scrollRequest += 1
 
-        // Under the menu bar icon, kept on screen.
+        // The glass sits under the menu bar icon, kept on screen with room on
+        // its left for previews. The window starts that much further left.
         if let button = statusItem.button, let window = button.window, let screen = window.screen {
             let icon = window.frame
-            let x = min(max(icon.midX - 180, screen.visibleFrame.minX + 8),
-                        screen.visibleFrame.maxX - 368)
-            panel.setFrameTopLeftPoint(NSPoint(x: x, y: icon.minY - 4))
+            let x = min(max(icon.midX - PanelView.width / 2,
+                            screen.visibleFrame.minX + PanelView.previewSpace + 8),
+                        screen.visibleFrame.maxX - PanelView.width - 8)
+            panel.setFrameTopLeftPoint(NSPoint(x: x - PanelView.previewSpace, y: icon.minY - 4))
         }
         panel.makeKeyAndOrderFront(nil)
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
